@@ -58,6 +58,43 @@ app's Update button opens the listing for the platform here, and without either 
 hidden. The app reads `storeUrls` at runtime, so adding or changing them can ship as an update
 (`eas update`) without a new build.
 
+## Theme and fonts
+
+`index.ts` exports `theme`, built with `defineTheme` from `@instincts/spree-ui` (colours on top
+of "The Counter"), and `fontAssets`, the font files the theme names:
+
+```ts
+// distributions/acme/theme.ts
+export const theme = defineTheme({
+  name: 'acme',
+  fonts: { display: 'Acme_700Bold', ui: 'Acme_400Regular', accent: 'AcmePixel_400Regular' },
+  fontScale: { ui: 0.9, accent: 0.7 },
+});
+
+// distributions/acme/index.ts: single weights by file (see FontAssets in types.ts)
+export const fontAssets: FontAssets = {
+  Acme_400Regular: require('@expo-google-fonts/acme/400Regular/Acme_400Regular.ttf'),
+};
+```
+
+| Role | Used for | Unset |
+| --- | --- | --- |
+| `display` | Screen titles (including native large titles), the hero money figure | Bricolage Grotesque |
+| `ui` | Body, row titles, buttons, fields, header titles and tab labels | Geist |
+| `mono` | Money, SKUs, order numbers: figures that line up in columns | Geist Mono |
+| `accent` | Specialties: section labels (`Label`), badges and pills, counts (filter chips, unread), bylines, timestamps and meta lines (`ListRow` and `LinkCard` subtitles, order and conversation rows, message bylines), Home card figures and small headings | The `ui` font for `font="accent"`; components that opt in with `<Text accent>` keep their upstream font |
+
+`fontScale` multiplies the type scale per role (default 1), and also sizes native header titles,
+tab labels and text inputs, which otherwise keep the system sizes. Use it for wide or tall
+families: a pixel font as `accent` reads at the same visual size as the ui font at around 0.6 to
+0.75. Measure the advance widths of your longest labels rather than guessing; the tab bar is the
+tightest fit (five tabs at 375pt are 75pt each).
+
+Fonts load at runtime from `fontAssets`, so a font change ships as an update (`eas update`)
+without a new build. Don't add them through the `expo-font` config plugin or `app.config.ts`:
+that embeds them in the binary and changes the runtime fingerprint, so the update would no longer
+reach existing builds.
+
 ## Crash reporting (Sentry)
 
 Off unless your distribution has a DSN. With one, release builds (never the dev server) send

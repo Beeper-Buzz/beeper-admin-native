@@ -58,7 +58,7 @@ export function OrderRow({ order, onPress }: { order: Order; onPress: () => void
         </Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[2] }}>
           <SpreeNumberText value={order.number} />
-          <Text size="footnote" tone="muted" numberOfLines={1}>
+          <Text size="footnote" tone="muted" accent numberOfLines={1}>
             {[
               address ? cityLine(address) : null,
               new Date(when).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),

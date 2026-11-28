@@ -46,7 +46,14 @@ export function ActionMenu({
           { backgroundColor: colors.bg, paddingBottom: Math.max(insets.bottom, space[4]) },
         ]}
       >
-        <Text size="footnote" font="uiSemibold" tone="muted" accessibilityRole="header" numberOfLines={2}>
+        <Text
+          size="footnote"
+          font="uiSemibold"
+          tone="muted"
+          accent
+          accessibilityRole="header"
+          numberOfLines={2}
+        >
           {title}
         </Text>
         <ScrollView style={{ maxHeight: 460 }} contentContainerStyle={{ gap: StyleSheet.hairlineWidth }}>

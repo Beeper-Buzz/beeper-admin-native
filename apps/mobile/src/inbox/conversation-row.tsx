@@ -70,14 +70,14 @@ export function ConversationRow({
           <Text font={unread ? 'uiSemibold' : 'uiMedium'} numberOfLines={1} style={{ flex: 1 }}>
             {name}
           </Text>
-          <Text size="footnote" tone="muted" font="mono">
+          <Text size="footnote" tone="muted" font="mono" accent>
             {when}
           </Text>
         </View>
         <Text size="footnote" tone={unread ? 'ink' : 'muted'} numberOfLines={2}>
           {previewText(c)}
         </Text>
-        <Text size="caption" tone="muted" numberOfLines={1}>
+        <Text size="caption" tone="muted" accent numberOfLines={1}>
           {[
             channelLabel(c.channel),
             c.assignee?.email ?? 'Unassigned',
@@ -89,7 +89,7 @@ export function ConversationRow({
       </View>
       {unread ? (
         <View style={[styles.count, { backgroundColor: colors.info }]}>
-          <Text size="caption" font="uiSemibold" style={{ color: colors.surface }}>
+          <Text size="caption" font="uiSemibold" accent style={{ color: colors.surface }}>
             {c.unread > 99 ? '99+' : c.unread}
           </Text>
         </View>

@@ -80,7 +80,7 @@ export function VisitorRow({
         <Text size="footnote" numberOfLines={1}>
           {pageLabel(s)}
         </Text>
-        <Text size="caption" tone="muted" numberOfLines={2}>
+        <Text size="caption" tone="muted" accent numberOfLines={2}>
           {detail}
         </Text>
         {s.cart ? (
@@ -89,7 +89,7 @@ export function VisitorRow({
           </Text>
         ) : null}
         {!s.online ? (
-          <Text size="caption" tone="muted">
+          <Text size="caption" tone="muted" accent>
             Seen {timeAgo(s.lastSeenAt, now)} ago
           </Text>
         ) : null}
@@ -157,7 +157,7 @@ export function CartRow({
         <Text size="footnote" tone="muted" numberOfLines={2}>
           {items || cartLabel(cart)}
         </Text>
-        <Text size="caption" tone="muted" font="mono">
+        <Text size="caption" tone="muted" font="mono" accent>
           {[cart.number, cartLabel(cart), when].filter(Boolean).join(' · ')}
         </Text>
       </View>

@@ -39,7 +39,7 @@ export function FilterChips<K extends string>({
               backgroundColor: on ? colors.ink : colors.surface,
             }}
           >
-            <Text size="footnote" font="uiMedium" style={{ color: on ? colors.bg : colors.ink }}>
+            <Text size="footnote" font="uiMedium" accent style={{ color: on ? colors.bg : colors.ink }}>
               {label}
               {on && count !== undefined ? ` ${count}` : ''}
             </Text>

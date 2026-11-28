@@ -13,6 +13,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { INPUT_FONT_SIZE } from '@/components/primitives';
 import { Text } from '@/components/text';
 import { pickPhoto } from '@/media/pick';
 import { useTheme } from '@/theme/theme';
@@ -39,7 +40,7 @@ export function Composer({
   onSent: (m: Message) => void;
 }) {
   const trpc = useTRPC();
-  const { colors, fonts } = useTheme();
+  const { colors, fonts, fontScale } = useTheme();
   const [body, setBody] = useState('');
   const [note, setNote] = useState(false);
   const [photos, setPhotos] = useState<Pending[]>([]);
@@ -181,6 +182,7 @@ export function Composer({
               backgroundColor: colors.surface,
               borderColor: note ? colors.attention : colors.line,
               fontFamily: fonts.ui,
+              fontSize: INPUT_FONT_SIZE * fontScale.ui,
             },
           ]}
         />
@@ -227,7 +229,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[3],
     paddingTop: space[2],
     paddingBottom: space[2],
-    fontSize: 16,
   },
   icon: { width: layout.hitTarget, height: layout.hitTarget, alignItems: 'center', justifyContent: 'center' },
   send: {

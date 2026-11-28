@@ -91,7 +91,7 @@ export function Badge({ tone, label }: { tone: BadgeTone; label: string }) {
   return (
     <View style={[styles.badge, { borderColor: colors.line, backgroundColor: colors.surface }]}>
       <View style={[styles.dot, { backgroundColor: colors[tone] }]} />
-      <Text size="caption" font="uiMedium">
+      <Text size="caption" font="uiMedium" accent>
         {label}
       </Text>
     </View>
@@ -154,7 +154,7 @@ export function TextField({
   /** Marks the label with an asterisk and says "required" to screen readers. */
   required?: boolean;
 }) {
-  const { colors, fonts } = useTheme();
+  const { colors, fonts, fontScale } = useTheme();
   return (
     <View style={{ gap: space[1] }}>
       <Text size="footnote" font="uiMedium" tone="muted">
@@ -170,6 +170,7 @@ export function TextField({
             borderColor: error ? colors.critical : colors.line,
             color: colors.ink,
             fontFamily: fonts.ui,
+            fontSize: INPUT_FONT_SIZE * fontScale.ui,
           },
           // Callers add to the input's look (e.g. a taller multiline field); they never replace it.
           style,
@@ -188,7 +189,7 @@ export function TextField({
 export function EmptyState({ title, body }: { title: string; body: string }) {
   return (
     <View style={{ padding: space[8], gap: space[2], alignItems: 'center' }}>
-      <Text size="title3" font="uiSemibold" style={{ textAlign: 'center' }}>
+      <Text size="title3" font="uiSemibold" accent style={{ textAlign: 'center' }}>
         {title}
       </Text>
       <Text tone="muted" style={{ textAlign: 'center', maxWidth: 320 }}>
@@ -197,6 +198,9 @@ export function EmptyState({ title, body }: { title: string; body: string }) {
     </View>
   );
 }
+
+/** Text inputs stay at 16pt (times the ui scale) so iOS doesn't zoom into them. */
+export const INPUT_FONT_SIZE = 16;
 
 const styles = StyleSheet.create({
   badge: {
@@ -228,6 +232,5 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: radius.card,
     paddingHorizontal: space[3],
-    fontSize: 16,
   },
 });

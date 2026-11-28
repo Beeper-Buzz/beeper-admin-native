@@ -179,10 +179,10 @@ function ReferenceFilter({
             backgroundColor: colors.ink,
           }}
         >
-          <Text size="footnote" font="uiMedium" style={{ color: colors.bg }} numberOfLines={1}>
+          <Text size="footnote" font="uiMedium" accent style={{ color: colors.bg }} numberOfLines={1}>
             {chosen.title}
           </Text>
-          <Text size="footnote" font="uiMedium" style={{ color: colors.bg }}>
+          <Text size="footnote" font="uiMedium" accent style={{ color: colors.bg }}>
             ×
           </Text>
         </Pressable>

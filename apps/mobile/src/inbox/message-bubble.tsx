@@ -65,7 +65,7 @@ export function MessageBubble({ message: m }: { message: Message }) {
         ]}
       >
         {note ? (
-          <Text size="caption" font="uiSemibold" tone="attention">
+          <Text size="caption" font="uiSemibold" tone="attention" accent>
             Note · only staff see this
           </Text>
         ) : null}
@@ -98,7 +98,12 @@ export function MessageBubble({ message: m }: { message: Message }) {
           ),
         )}
       </View>
-      <Text size="caption" tone={failed ? 'critical' : 'muted'} style={{ paddingHorizontal: space[1] }}>
+      <Text
+        size="caption"
+        tone={failed ? 'critical' : 'muted'}
+        accent
+        style={{ paddingHorizontal: space[1] }}
+      >
         {meta}
       </Text>
     </View>
