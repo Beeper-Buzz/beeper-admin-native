@@ -186,10 +186,10 @@ importers:
 
   distributions/beeper:
     dependencies:
-      '@expo-google-fonts/barlow':
-        specifier: ^0.4.1
-        version: 0.4.1
       '@expo-google-fonts/ibm-plex-mono':
+        specifier: ^0.4.2
+        version: 0.4.2
+      '@expo-google-fonts/michroma':
         specifier: ^0.4.2
         version: 0.4.2
       '@expo-google-fonts/press-start-2p':
@@ -215,10 +215,10 @@ importers:
         version: link:../spree-sdk
       '@trpc/client':
         specifier: ^11.31.3
-        version: 11.31.3(@trpc/server@11.31.3(typescript@5.9.3))(typescript@5.9.3)
+        version: 11.31.3(@trpc/server@11.31.3(typescript@6.0.3))(typescript@6.0.3)
       '@trpc/server':
         specifier: ^11.31.3
-        version: 11.31.3(typescript@5.9.3)
+        version: 11.31.3(typescript@6.0.3)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1071,9 +1071,6 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@expo-google-fonts/barlow@0.4.1':
-    resolution: {integrity: sha512-ARAwBvQFGxOt2dfoQRVDRZghaStrXTIyI7oBD6/J4z2Iyr+0ME2HJq13RFhTuagCFrT4iapzuKHwOR3iLrNJrA==}
-
   '@expo-google-fonts/bricolage-grotesque@0.4.1':
     resolution: {integrity: sha512-uijLLg+thOrFgw+gXtYA3dQJTBqqqleabcNFpamaYXqUUcbFe0J18C+4nfL0CyGzSJUicxUBLY4Zv7jdHmTGMA==}
 
@@ -1088,6 +1085,9 @@ packages:
 
   '@expo-google-fonts/material-symbols@0.4.55':
     resolution: {integrity: sha512-te2TnSN8/oTnFgUSKOd2uIt2cMeYrJ/Cno2LOovut63FrIyuTankP7EMdFIE5ZFFmqx6yF5zJr9p7NnB9KMFTQ==}
+
+  '@expo-google-fonts/michroma@0.4.2':
+    resolution: {integrity: sha512-Z5qNDpcZnDNFcX668OqaFFUZ0qrazi8BDrgjylE41RDbMY6S5qYjZsnggnaXUOidKl7V1Zqypb09XjNF0nbqBw==}
 
   '@expo-google-fonts/press-start-2p@0.4.1':
     resolution: {integrity: sha512-L6SjPh8qwQ9i34VRNa8XPHH0gYACE1AGcq2MDLGfmBpxDnJnbECuChv6pWO81F2XqPx+V7gUlvSL0rbgh/F6/w==}
@@ -6371,8 +6371,6 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@expo-google-fonts/barlow@0.4.1': {}
-
   '@expo-google-fonts/bricolage-grotesque@0.4.1': {}
 
   '@expo-google-fonts/geist-mono@0.4.3': {}
@@ -6382,6 +6380,8 @@ snapshots:
   '@expo-google-fonts/ibm-plex-mono@0.4.2': {}
 
   '@expo-google-fonts/material-symbols@0.4.55': {}
+
+  '@expo-google-fonts/michroma@0.4.2': {}
 
   '@expo-google-fonts/press-start-2p@0.4.1': {}
 
@@ -7823,19 +7823,10 @@ snapshots:
     optionalDependencies:
       jest: 30.5.2(@types/node@26.6.11)
 
-  '@trpc/client@11.31.3(@trpc/server@11.31.3(typescript@5.9.3))(typescript@5.9.3)':
-    dependencies:
-      '@trpc/server': 11.31.3(typescript@5.9.3)
-      typescript: 5.9.3
-
   '@trpc/client@11.31.3(@trpc/server@11.31.3(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:
       '@trpc/server': 11.31.3(typescript@6.0.3)
       typescript: 6.0.3
-
-  '@trpc/server@11.31.3(typescript@5.9.3)':
-    dependencies:
-      typescript: 5.9.3
 
   '@trpc/server@11.31.3(typescript@6.0.3)':
     dependencies:

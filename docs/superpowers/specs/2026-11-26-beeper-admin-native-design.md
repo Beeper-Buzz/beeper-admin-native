@@ -62,6 +62,9 @@ Derived from BeeperNative `tailwind.config.js` / `src/styles/ThemeObject.ts`.
 
 Type: display **Press Start 2P** (money figures only, it is loud), UI **Barlow**, mono
 **IBM Plex Mono**. All already bundled in BeeperNative via `@expo-google-fonts`.
+Superseded: titles and text are **Michroma**, the accent role (labels, badges, counts, bylines,
+small headings) is **Press Start 2P**, mono stays **IBM Plex Mono**; scales are in
+`distributions/beeper/theme.ts`.
 
 Signature swap: the upstream till chime becomes a short Δ8 synth blip rendered from the
 BeeperNative JUCE engine. Light theme: offered but secondary.
