@@ -58,10 +58,11 @@ export function OrderRow({ order, onPress }: { order: Order; onPress: () => void
         </Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space[2] }}>
           <SpreeNumberText value={order.number} />
-          <Text size="footnote" tone="muted" accent numberOfLines={1}>
+          <Text size="footnote" tone="muted" accent numberOfLines={1} style={{ flexShrink: 1 }}>
+            {/* Date first: a long city is what gets cut off, not the date. */}
             {[
-              address ? cityLine(address) : null,
               new Date(when).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+              address ? cityLine(address) : null,
             ]
               .filter(Boolean)
               .join(' · ')}
