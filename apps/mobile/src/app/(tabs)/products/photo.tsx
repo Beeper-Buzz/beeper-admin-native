@@ -154,7 +154,7 @@ export default function PhotoSheet() {
                     backgroundColor: on ? colors.ink : colors.surface,
                   }}
                 >
-                  <Text size="footnote" font="uiMedium" style={{ color: on ? colors.bg : colors.ink }}>
+                  <Text size="footnote" font="uiMedium" accent style={{ color: on ? colors.bg : colors.ink }}>
                     {option.label}
                   </Text>
                 </Pressable>

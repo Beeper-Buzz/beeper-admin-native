@@ -46,7 +46,7 @@ export function LinkCard({ items }: { items: readonly LinkItem[] }) {
           <View style={{ flex: 1, gap: 2 }}>
             <Text font="uiSemibold">{item.title}</Text>
             {item.subtitle ? (
-              <Text size="footnote" tone="muted">
+              <Text size="footnote" tone="muted" accent>
                 {item.subtitle}
               </Text>
             ) : null}

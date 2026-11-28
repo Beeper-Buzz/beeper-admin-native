@@ -42,7 +42,7 @@ export function VisitorsCard({ hasVisitors, hasCarts }: { hasVisitors: boolean; 
             { backgroundColor: (counts.online ?? 0) > 0 ? colors.positive : colors.neutral },
           ]}
         />
-        <Text font="display" size="title3" style={{ flex: 1 }}>
+        <Text font="display" size="title3" accent style={{ flex: 1 }}>
           {text}
         </Text>
         <Text tone="muted">›</Text>

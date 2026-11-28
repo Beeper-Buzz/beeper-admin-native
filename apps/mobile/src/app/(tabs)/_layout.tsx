@@ -5,7 +5,7 @@ import { unreadBadge } from '@/inbox/inbox-state';
 import { useInboxSummary } from '@/inbox/use-inbox';
 import { getPushToken, useNotificationNavigation } from '@/push/push';
 import { useCan, useSession } from '@/session/session';
-import { useTheme } from '@/theme/theme';
+import { nativeFont, useTheme } from '@/theme/theme';
 import { useTRPC } from '@/trpc/trpc';
 
 /** Register for new-order notifications when the store runs the companion gem. */
@@ -25,7 +25,8 @@ function usePushRegistration() {
 }
 
 export default function TabsLayout() {
-  const { colors, fonts } = useTheme();
+  const theme = useTheme();
+  const { colors, fonts } = theme;
   usePushRegistration();
   useNotificationNavigation();
   // With a customer inbox, Inbox takes the Customers tab's place and Customers moves to More.
@@ -36,8 +37,8 @@ export default function TabsLayout() {
       backgroundColor={colors.surface}
       iconColor={{ default: colors.inkMuted, selected: colors.ink }}
       labelStyle={{
-        default: { color: colors.inkMuted, fontFamily: fonts.uiMedium },
-        selected: { color: colors.ink, fontFamily: fonts.uiSemibold },
+        default: { color: colors.inkMuted, ...nativeFont(theme, fonts.uiMedium, 'ui', 'tabLabel') },
+        selected: { color: colors.ink, ...nativeFont(theme, fonts.uiSemibold, 'ui', 'tabLabel') },
       }}
     >
       <NativeTabs.Trigger name="index">

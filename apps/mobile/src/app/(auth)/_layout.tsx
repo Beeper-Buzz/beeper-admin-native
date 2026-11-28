@@ -1,15 +1,16 @@
 import { Stack } from 'expo-router';
-import { useTheme } from '@/theme/theme';
+import { headerFonts, useTheme } from '@/theme/theme';
 
 export default function AuthLayout() {
-  const { colors, fonts } = useTheme();
+  const theme = useTheme();
+  const { colors } = theme;
   return (
     <Stack
       screenOptions={{
         headerShadowVisible: false,
         headerStyle: { backgroundColor: colors.bg },
         headerTintColor: colors.ink,
-        headerTitleStyle: { fontFamily: fonts.uiSemibold },
+        ...headerFonts(theme),
         contentStyle: { backgroundColor: colors.bg },
       }}
     >

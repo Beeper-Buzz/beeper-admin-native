@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COLOR_TOKENS, contrastFailures, contrastRatio, counterDark, counterLight } from './color';
-import { counterTheme, defineTheme, paletteToCssVars } from './theme';
+import { counterTheme, defineTheme, paletteToCssVars, resolveFontScale } from './theme';
 
 describe('palettes', () => {
   it.each([
@@ -30,6 +30,36 @@ describe('defineTheme', () => {
     expect(t.dark.ink).toBe(counterTheme.dark.ink);
     expect(t.light).toEqual(counterLight);
     expect(t.defaultScheme).toBe('dark');
+  });
+
+  it('keeps an accent font and font scales, and leaves them out when unset', () => {
+    const t = defineTheme({
+      name: 'acme',
+      fonts: { ui: 'Acme_400Regular', accent: 'AcmePixel_400Regular' },
+      fontScale: { accent: 0.75 },
+    });
+    expect(t.fonts).toEqual({ ui: 'Acme_400Regular', accent: 'AcmePixel_400Regular' });
+    expect(t.fontScale).toEqual({ accent: 0.75 });
+    const plain = defineTheme({ name: 'plain' });
+    expect(plain.fonts).toBeUndefined();
+    expect(plain.fontScale).toBeUndefined();
+  });
+
+  it('rejects a font scale that is not a positive number', () => {
+    expect(() => defineTheme({ name: 'acme', fontScale: { ui: 0 } })).toThrow('fontScale.ui');
+    expect(() => defineTheme({ name: 'acme', fontScale: { accent: Number.NaN } })).toThrow(
+      'fontScale.accent',
+    );
+  });
+
+  it('resolves every role to 1 unless the theme scales it', () => {
+    expect(resolveFontScale()).toEqual({ display: 1, ui: 1, mono: 1, accent: 1 });
+    expect(resolveFontScale({ ui: 0.88, accent: 0.62 })).toEqual({
+      display: 1,
+      ui: 0.88,
+      mono: 1,
+      accent: 0.62,
+    });
   });
 
   it('emits kebab-case CSS variables', () => {

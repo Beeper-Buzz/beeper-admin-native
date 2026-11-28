@@ -56,5 +56,12 @@ export interface SentryConfig {
 /**
  * Font family name → asset, loaded with expo-font at startup. Require single weights by file
  * (`@expo-google-fonts/x/500Medium/X_500Medium.ttf`); a font package index bundles every weight.
+ *
+ * The distribution's `theme` (`defineTheme` from `@instincts/spree-ui`) names these families by
+ * role in `fonts`: `display` (screen titles, hero money), `ui` (body, titles, controls), `mono`
+ * (money and SKUs) and the optional `accent` (specialties: section labels, badges and pills,
+ * counts, bylines and meta lines, small headings), which falls back to `ui`. `fontScale` shrinks
+ * or grows a role's sizes (e.g. `{ accent: 0.7 }` for a wide pixel font); every role defaults to 1.
+ * Loading fonts here, at runtime, keeps font changes deliverable as updates; see docs/forking.md.
  */
 export type FontAssets = Record<string, number>;

@@ -44,12 +44,12 @@ export function ListRow({
           {title}
         </Text>
         {subtitle ? (
-          <Text size="footnote" tone="muted" numberOfLines={1}>
+          <Text size="footnote" tone="muted" accent numberOfLines={1}>
             {subtitle}
           </Text>
         ) : null}
         {detail ? (
-          <Text size="caption" tone="muted" numberOfLines={2}>
+          <Text size="caption" tone="muted" accent numberOfLines={2}>
             {detail}
           </Text>
         ) : null}

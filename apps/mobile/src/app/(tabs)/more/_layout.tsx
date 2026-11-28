@@ -1,19 +1,19 @@
 import { Stack } from 'expo-router';
-import { useTheme } from '@/theme/theme';
+import { headerFonts, useTheme } from '@/theme/theme';
 
 /** Sheets that hold a list: two thirds of the screen, draggable to nearly full. */
 const LIST_SHEET_DETENTS = [0.66, 0.95];
 
 export default function MoreLayout() {
-  const { colors, fonts } = useTheme();
+  const theme = useTheme();
+  const { colors } = theme;
   return (
     <Stack
       screenOptions={{
         headerShadowVisible: false,
         headerStyle: { backgroundColor: colors.bg },
         headerTintColor: colors.ink,
-        headerTitleStyle: { fontFamily: fonts.uiSemibold },
-        headerLargeTitleStyle: { fontFamily: fonts.display },
+        ...headerFonts(theme),
         contentStyle: { backgroundColor: colors.bg },
       }}
     >

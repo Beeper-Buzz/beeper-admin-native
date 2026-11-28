@@ -61,7 +61,7 @@ export default function MoreScreen() {
           <View style={{ gap: space[2] }}>
             <Label>About this store</Label>
             <Text font="uiSemibold">{probe.storeName ?? probe.baseUrl}</Text>
-            <Text size="footnote" font="mono" tone="muted">
+            <Text size="footnote" font="mono" tone="muted" accent>
               {[probe.baseUrl, probe.preferredApi, probe.spreeVersion ? `Spree ${probe.spreeVersion}` : null]
                 .filter(Boolean)
                 .join(' · ')}

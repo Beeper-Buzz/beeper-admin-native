@@ -66,7 +66,7 @@ export default function HomeScreen() {
           <View style={{ gap: space[1] }}>
             <Label>Sales today</Label>
             <MoneyText value={summary.data.today.sales} size="hero" font="display" />
-            <Text size="footnote" font="mono" tone="muted">
+            <Text size="footnote" font="mono" tone="muted" accent>
               {summary.data.today.orders} {summary.data.today.orders === 1 ? 'order' : 'orders'}
             </Text>
           </View>
@@ -90,7 +90,7 @@ export default function HomeScreen() {
                 ]}
               >
                 <View style={[styles.dot, { backgroundColor: colors[tone] }]} />
-                <Text font="display" size="title3" style={{ minWidth: 28 }}>
+                <Text font="display" size="title3" accent style={{ minWidth: 28 }}>
                   {count ?? '–'}
                 </Text>
                 <Text style={{ flex: 1 }}>{label}</Text>
